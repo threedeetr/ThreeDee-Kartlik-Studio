@@ -16,8 +16,19 @@ APP=FastAPI(title='Kartlık Studio'); APP.mount('/static',StaticFiles(directory=
 LOCK=threading.Lock()
 NS='http://schemas.microsoft.com/3dmanufacturing/core/2015/02'; Q=lambda x:f'{{{NS}}}{x}'
 with zipfile.ZipFile(ROOT/'template.3mf') as z: TEMPLATE={n:z.read(n) for n in z.namelist()}
-BASE=ET.fromstring(TEMPLATE['3D/Objects/object_1.model']); body=BASE.find(Q('resources')).find(Q('object'))
+# Preserve the base and object IDs, but discard the previous artwork meshes BEFORE
+# parsing XML. Parsing the old 15 MB artwork into a tree was consuming hundreds
+# of MB and then every export was building a second copy of that tree.
+ART='3D/Objects/object_1.model'
+def strip_old_artwork(data):
+    pattern=rb'(<object\b[^>]*\bid="([2-5])"[^>]*>\s*)<mesh>.*?</mesh>'
+    out,count=re.subn(pattern,lambda m:m.group(1)+b'<mesh/>',data,flags=re.S)
+    if count!=4: raise RuntimeError('Kartlık şablonundaki dört renk parçası bulunamadı.')
+    return out
+TEMPLATE[ART]=strip_old_artwork(TEMPLATE[ART])
+base=ET.fromstring(TEMPLATE[ART]); body=base.find(Q('resources')).find(Q('object'))
 CARD=MultiPoint([(float(v.get('x')),float(v.get('z'))) for v in body.iter(Q('vertex'))]).convex_hull
+del base,body
 
 def polygons(g):
     if g.geom_type=='Polygon':
@@ -116,19 +127,26 @@ def make_export(raw,palette,name):
     im=Image.open(io.BytesIO(raw)); im.load(); im=im.convert('RGB'); w,h=im.size
     if not (120<=w<=480 and h==w*3//2):raise ValueError('Ön izleme boyutu geçersiz.')
     rgb=np.asarray(im).astype(np.int32); cols=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for c in palette],dtype=np.int32)
-    labels=((rgb[:,:,None,:]-cols[None,None,:,:])**2).sum(axis=3).argmin(axis=2).astype(np.uint8)
+    labels=np.zeros((h,w),dtype=np.uint8); best=np.full((h,w),2**31-1,dtype=np.int32)
+    for i,col in enumerate(cols):
+        d=np.sum((rgb-col)**2,axis=2,dtype=np.int32); mask=d<best; labels[mask]=i;best[mask]=d[mask]
+    del rgb,best,d,mask
     regions=color_regions(labels)
     if abs(sum(g.area for g in regions)-CARD.area)>.01:raise ValueError('Renk alanları kartı kaplamıyor.')
     objs=ET.fromstring(TEMPLATE['3D/Objects/object_1.model']); res=objs.find(Q('resources'))
     main=ET.fromstring(TEMPLATE['3D/3dmodel.model']); comps=main.find(Q('resources')).find(Q('object')).find(Q('components'))
-    config=ET.fromstring(TEMPLATE['Metadata/model_settings.config']); obj=config.find("object[@id='7']"); total=188
+    config=ET.fromstring(TEMPLATE['Metadata/model_settings.config']); obj=config.find("object[@id='7']"); total=188; chunks={}
     for i,g in enumerate(regions,2):
         target=res.find(f"{Q('object')}[@id='{i}']"); part=obj.find(f"part[@id='{i}']"); comp=comps.find(f"{Q('component')}[@objectid='{i}']")
         verts,faces=mesh_for(g)
         if not faces:res.remove(target);obj.remove(part);comps.remove(comp);continue
-        mesh=target.find(Q('mesh'));mesh.clear(); vs=ET.SubElement(mesh,Q('vertices')); ts=ET.SubElement(mesh,Q('triangles'))
-        for x,y,z in verts:ET.SubElement(vs,Q('vertex'),x=f'{x:.7f}',y=f'{y:.7f}',z=f'{z:.7f}')
-        for a,b,c in faces:ET.SubElement(ts,Q('triangle'),v1=str(a),v2=str(b),v3=str(c))
+        # Serialize mesh directly, avoiding one heavyweight XML node per triangle.
+        mesh=target.find(Q('mesh'));mesh.clear(); mesh.set('replace_id',str(i))
+        buf=io.BytesIO();buf.write(b'<mesh><vertices>')
+        for x,y,z in verts:buf.write(f'<vertex x="{x:.7f}" y="{y:.7f}" z="{z:.7f}"/>'.encode())
+        buf.write(b'</vertices><triangles>')
+        for a,b,c in faces:buf.write(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>'.encode())
+        buf.write(b'</triangles></mesh>');chunks[i]=buf.getvalue();del buf
         part.find("metadata[@key='name']").set('value',f'Renk {i-1}');part.find('mesh_stat').set('face_count',str(len(faces)));total+=len(faces)
     obj.find('metadata[@face_count]').set('face_count',str(total));obj.find("metadata[@key='name']").set('value',name+' - alt yuzey')
     main.find(f"{Q('metadata')}[@name='Title']").text=name
@@ -136,7 +154,13 @@ def make_export(raw,palette,name):
     # Show both parts in package thumbnails, not the old illustration.
     thumb=Image.new('RGB',(512,512),'#eeeeee'); draw=ImageDraw.Draw(thumb); front=im.resize((120,180),Image.Resampling.LANCZOS); mask=Image.new('L',front.size,0);ImageDraw.Draw(mask).rounded_rectangle((0,0,119,179),radius=8,fill=255)
     thumb.paste(front,(123,166),mask);draw.rounded_rectangle((270,166,390,346),radius=8,fill=palette[0],outline='#888888');draw.ellipse((313,330,347,362),fill='#eeeeee')
-    replacements={'3D/Objects/object_1.model':xml(objs),'3D/3dmodel.model':xml(main),'Metadata/model_settings.config':xml(config),'Metadata/project_settings.config':json.dumps(settings).encode()}
+    art=xml(objs)
+    for i,chunk in chunks.items():
+        marker=f'<mesh replace_id="{i}"/>'.encode()
+        if art.count(marker)!=1:raise ValueError('Renk parçası paketlenemedi.')
+        art=art.replace(marker,chunk,1)
+    del chunks
+    replacements={'3D/Objects/object_1.model':art,'3D/3dmodel.model':xml(main),'Metadata/model_settings.config':xml(config),'Metadata/project_settings.config':json.dumps(settings).encode()}
     for k,v in TEMPLATE.items():
         if k.endswith('.png'):
             size=Image.open(io.BytesIO(v)).size; replacements[k]=png(thumb.resize(size,Image.Resampling.LANCZOS))
