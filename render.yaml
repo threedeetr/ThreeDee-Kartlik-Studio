@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: kartlik-studio
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:APP --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
