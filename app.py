@@ -131,6 +131,12 @@ def make_export(raw,palette,name):
     for i,col in enumerate(cols):
         d=np.sum((rgb-col)**2,axis=2,dtype=np.int32); mask=d<best; labels[mask]=i;best[mask]=d[mask]
     del rgb,best,d,mask
+    # Keep the body slot, but do not emit unused artwork filaments.
+    used=[0]+[i for i in range(1,len(palette)) if np.any(labels==i)]
+    remap=np.zeros(4,dtype=np.uint8)
+    for new,old in enumerate(used):remap[old]=new
+    labels=remap[labels]
+    palette=[palette[i] for i in used]
     regions=color_regions(labels)
     if abs(sum(g.area for g in regions)-CARD.area)>.01:raise ValueError('Renk alanları kartı kaplamıyor.')
     objs=ET.fromstring(TEMPLATE['3D/Objects/object_1.model']); res=objs.find(Q('resources'))
@@ -150,7 +156,15 @@ def make_export(raw,palette,name):
         part.find("metadata[@key='name']").set('value',f'Renk {i-1}');part.find('mesh_stat').set('face_count',str(len(faces)));total+=len(faces)
     obj.find('metadata[@face_count]').set('face_count',str(total));obj.find("metadata[@key='name']").set('value',name+' - alt yuzey')
     main.find(f"{Q('metadata')}[@name='Title']").text=name
-    settings=json.loads(TEMPLATE['Metadata/project_settings.config']);settings['filament_colour']=palette;settings['filament_multi_colour']=palette
+    settings=json.loads(TEMPLATE['Metadata/project_settings.config'])
+    old_count=len(settings.get('filament_colour',[]))
+    for key,value in list(settings.items()):
+        if (key.startswith('filament_') or key in ('default_filament_profile','extruder_colour')) and isinstance(value,list) and old_count>=len(palette) and len(value)==old_count:
+            settings[key]=value[:len(palette)]
+    settings['filament_colour']=palette
+    settings['filament_multi_colour']=palette
+    preview_cols=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for c in palette],dtype=np.uint8)
+    im=Image.fromarray(preview_cols[labels],mode='RGB')
     # Show both parts in package thumbnails, not the old illustration.
     thumb=Image.new('RGB',(512,512),'#eeeeee'); draw=ImageDraw.Draw(thumb); front=im.resize((120,180),Image.Resampling.LANCZOS); mask=Image.new('L',front.size,0);ImageDraw.Draw(mask).rounded_rectangle((0,0,119,179),radius=8,fill=255)
     thumb.paste(front,(123,166),mask);draw.rounded_rectangle((270,166,390,346),radius=8,fill=palette[0],outline='#888888');draw.ellipse((313,330,347,362),fill='#eeeeee')
@@ -178,7 +192,8 @@ async def export(request:Request):
     if int(request.headers.get('content-length','0'))>4_000_000:raise HTTPException(413,'Görsel çok büyük.')
     try:
         data=await request.json(); colors=data['colors']; name=re.sub(r'[^\w -]','',str(data.get('name','Kartlik')))[:60].strip() or 'Kartlik'
-        if len(colors)!=4 or any(not re.fullmatch(r'#[0-9a-fA-F]{6}',c) for c in colors) or len(set(c.lower() for c in colors))!=4:raise ValueError('Dört farklı renk seç.')
+        if not isinstance(colors,list) or not 1<=len(colors)<=4 or any(not isinstance(c,str) or not re.fullmatch(r'#[0-9a-fA-F]{6}',c) for c in colors) or len(set(c.lower() for c in colors))!=len(colors):raise ValueError('1–4 farklı renk seç.')
+        colors=[c.lower() for c in colors]
         raw=base64.b64decode(data['image'].split(',',1)[1],validate=True)
         if len(raw)>2_000_000:raise ValueError('Görsel çok büyük.')
     except Exception as e:raise HTTPException(400,str(e))
