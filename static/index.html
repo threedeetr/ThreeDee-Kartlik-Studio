@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kartlık Studio · ThreeDee</title><style>
 :root{color-scheme:dark;--bg:#111318;--panel:#1a1d24;--line:#30343e;--muted:#a3a9b7;--accent:#f8b65b;--text:#f2f3f6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;padding:19px max(16px,calc((100vw - 1280px)/2));border-bottom:1px solid var(--line);gap:12px}.brand{font-weight:800;font-size:20px;letter-spacing:-.6px}.brand b{color:var(--accent)}.small{color:var(--muted);font-size:12px}main{max-width:1280px;margin:auto;padding:20px;display:grid;grid-template-columns: minmax(320px,1fr) 335px;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.workspace{min-width:0;display:flex;flex-direction:column;gap:14px}.bar,.between{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.bar h2,h2{margin:0;font-size:17px}.stage{position:relative;display:grid;place-items:center;min-height:510px;overflow:hidden;border:1px solid #333845;border-radius:12px;background:radial-gradient(ellipse at center,#353943 0,#1b1f27 68%);touch-action:none}.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px);background-size:24px 24px;pointer-events:none}.cardview{position:relative;width:min(54%,300px);aspect-ratio:2/3;perspective:1100px;filter:drop-shadow(0 20px 18px #0008);touch-action:none}.cardview canvas{width:100%;height:100%;display:block;border-radius:6.67% / 4.44%;background:#fff;box-shadow:0 0 0 1px #ffffff55;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s ease;transform-origin:center;touch-action:none}.cardview.orbit canvas{box-shadow:0 3px 0 var(--base,#fff),0 4px 2px #0008}.stagehint{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;color:#b9bfca;font-size:12px;pointer-events:none}.modes{display:flex;gap:5px}.btn,button,select,input[type=text]{font:inherit;color:var(--text);background:#282c35;border:1px solid #3e4350;border-radius:8px;padding:9px 12px}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--accent)}button.active{background:#4a3926;color:#ffcb87;border-color:#8a6538}button.primary{background:var(--accent);border-color:var(--accent);color:#1d1710;font-weight:800;width:100%;padding:13px;font-size:15px}button:disabled{opacity:.55;cursor:wait}input[type=file]{display:none}.upload{border:1px dashed #616775;border-radius:10px;display:block;padding:15px;text-align:center;cursor:pointer;margin:12px 0}.upload:hover{border-color:var(--accent)}.section{padding:15px 0;border-top:1px solid var(--line)}.section h3{margin:0 0 12px;font-size:14px}.control{display:grid;grid-template-columns:1fr 65px;align-items:center;gap:6px;margin:10px 0}.control label{color:#d5d7de}.control output{text-align:right;color:var(--accent);font-variant-numeric:tabular-nums}.control input{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:2px 0}.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.swatch{text-align:center}.swatch input{width:100%;height:40px;padding:3px;border:1px solid var(--line);border-radius:8px;background:#292d35;cursor:pointer}.swatch span{display:block;font-size:10px;color:var(--muted);margin-top:4px}.row{display:flex;gap:8px;align-items:center;margin:10px 0}.row>*{flex:1}select,input[type=text]{width:100%;min-width:0}.status{margin-top:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}.status.error{color:#ff9b91}.status.ok{color:#8ae0b0}.foot{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}.chip{border:1px solid var(--line);padding:5px 9px;border-radius:99px}.desc{margin:8px 0;color:var(--muted);font-size:12px;line-height:1.5}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{flex:1}.swatches{display:flex;gap:4px}.dot{width:14px;height:14px;border-radius:50%;border:1px solid #ffffff55}.name{margin:12px 0}.rear{display:none}.split .cardview{width:min(40%,250px)}.split .rear{display:block;position:relative;width:min(40%,250px);aspect-ratio:2/3;border-radius:6.67% / 4.44%;background:var(--base);box-shadow:0 2px 0 #999,0 6px 10px #0006;overflow:hidden}.split .rear:after{content:'';position:absolute;bottom:-6%;left:35%;width:30%;height:12%;border-radius:50%;background:#242832}.split{display:flex;justify-content:center;align-items:center;gap:18px}.split .cardview canvas{transform:none!important}.check{display:flex;gap:8px;align-items:center;margin:10px 0}.check input{accent-color:var(--accent)}@media(max-width:760px){main{display:flex;flex-direction:column;padding:12px;gap:12px}.panel{padding:14px}.stage{min-height:390px}.cardview{width:min(58%,235px)}header{padding:14px}.brand{font-size:18px}.stagehint{font-size:11px}.sidebar{order:0}}
-</style></head><body><header><div class="brand">ThreeDee <b>·</b> Kartlık Studio<div class="small">Parametrik tasarım editörü</div></div><span class="small">60 × 90 mm · 1–4 filament</span></header><main><section class="panel workspace"><div class="bar"><h2>Canlı ön izleme</h2><div class="modes"><button id="flat" class="active">2D</button><button id="orbit">3D görünüm</button><button id="split">İki parça</button></div></div><div id="stage" class="stage"><div id="card" class="cardview"><canvas id="canvas" width="360" height="540"></canvas></div><div class="rear"></div><div class="stagehint" id="hint">Görseli kaydırmak için kartın üzerinde sürükle</div></div><div class="between"><div class="foot"><span class="chip">60 × 90 mm</span><span class="chip">0,4 mm renk katmanı</span><span class="chip">Düz yüzey</span></div><div class="swatches" id="dots"></div></div><p class="desc">2D görünüm dışa aktarılan renk haritasını gösterir. 3D ve iki parça görünümleri yerleşim amaçlı temsili ön izlemelerdir; baskı geometrisi 3MF dosyasında oluşturulur.</p></section><aside class="panel sidebar"><h2>Tasarım ayarları</h2><label class="upload" for="file"><strong>＋ Görsel yükle</strong><div class="small" id="fileLabel">PNG, JPG, WEBP</div></label><input id="file" type="file" accept="image/*"><div class="actions"><button id="sample">Örnek görsel</button><button id="reset">Ayarları sıfırla</button></div><div class="section" style="margin-top:15px"><h3>Yerleşim</h3><div class="row"><select id="fit"><option value="contain">Tamamını sığdır</option><option value="cover">Yüzeyi doldur</option><option value="stretch">Esnet</option></select></div><div id="controls"></div><div class="check"><input id="mirror" type="checkbox"><label for="mirror">Yatay ayna</label></div><div class="actions"><button id="center">Ortala</button><button id="turn">90° döndür</button></div></div><div class="section"><div class="between"><h3>Filament renkleri</h3><button id="auto">Otomatik seç</button></div><div class="palette" id="palette"></div><div class="actions" style="margin-top:8px"><button id="addColor" type="button">＋ Renk ekle</button></div><p class="desc" id="paletteInfo">1. renk gövde ve arka parça rengidir. En fazla dört renk. Renk kaldırılırsa alanı kalan renklere atanır.</p></div><div class="section"><h3>Baskı ayrıntısı</h3><div class="row"><select id="quality"><option value="240">Hızlı · 0,25 mm</option><option value="360" selected>Dengeli · 0,167 mm</option><option value="480">İnce · 0,125 mm</option></select></div><label class="check"><input type="checkbox" id="smooth" checked> Tekil renk piksellerini temizle</label><p class="desc">Bunlar renk haritası örnekleme aralıklarıdır; yazıcı nozzle ayarı 0,4 mm olarak kalır.</p></div><div class="section"><h3>3MF dışa aktar</h3><input class="name" type="text" id="name" value="Yeni Kartlik" maxlength="60" placeholder="Dosya adı"><button class="primary" id="export">↓ 3MF dosyasını oluştur</button><div class="status" id="status" aria-live="polite">Görsel yükle veya örnek tasarımı kullan.</div><div class="actions" style="margin-top:10px"><button id="savePreview">PNG ön izleme</button></div></div></aside></main>
+</style></head><body><header><div class="brand">ThreeDee <b>·</b> Kartlık Studio<div class="small">Parametrik tasarım editörü</div></div><span class="small">60 × 90 mm · 1–4 filament</span></header><main><section class="panel workspace"><div class="bar"><h2>Canlı ön izleme</h2><div class="modes"><button id="flat" class="active">2D</button><button id="orbit">3D görünüm</button><button id="split">İki parça</button></div></div><div id="stage" class="stage"><div id="card" class="cardview"><canvas id="canvas" width="360" height="540"></canvas></div><div class="rear"></div><div class="stagehint" id="hint">Görseli kaydırmak için kartın üzerinde sürükle</div></div><div class="between"><div class="foot"><span class="chip">60 × 90 mm</span><span class="chip">0,4 mm renk katmanı</span><span class="chip">Düz yüzey</span></div><div class="swatches" id="dots"></div></div><p class="desc">2D görünüm dışa aktarılan renk haritasını gösterir. 3D ve iki parça görünümleri yerleşim amaçlı temsili ön izlemelerdir; baskı geometrisi 3MF dosyasında oluşturulur.</p></section><aside class="panel sidebar"><h2>Tasarım ayarları</h2><label class="upload" for="file"><strong>＋ Görsel yükle</strong><div class="small" id="fileLabel">PNG, JPG, WEBP</div></label><input id="file" type="file" accept="image/*"><div class="actions"><button id="sample">Örnek görsel</button><button id="reset">Ayarları sıfırla</button></div><div class="section" style="margin-top:15px"><h3>Yerleşim</h3><div class="row"><select id="fit"><option value="contain">Tamamını sığdır</option><option value="cover">Yüzeyi doldur</option><option value="stretch">Esnet</option></select></div><div id="controls"></div><div class="check"><input id="mirror" type="checkbox"><label for="mirror">Yatay ayna</label></div><div class="actions"><button id="center">Ortala</button><button id="turn">90° döndür</button></div></div><div class="section"><div class="between"><h3>Filament renkleri</h3><button id="auto">Otomatik seç</button></div><div class="palette" id="palette"></div><div class="actions" style="margin-top:8px"><button id="addColor" type="button">＋ Renk ekle</button></div><p class="desc" id="paletteInfo">1. renk gövde ve arka parça rengidir. En fazla dört renk. Renk kaldırılırsa alanı kalan renklere atanır.</p></div><div class="section"><h3>Baskı ayrıntısı</h3><div class="row"><select id="quality"><option value="240">Hızlı · 0,25 mm</option><option value="360" selected>Dengeli · 0,167 mm</option><option value="480">İnce · 0,125 mm</option></select></div><label class="check"><input type="checkbox" id="smooth" checked> Küçük renk adacıklarını komşularla birleştir</label><p class="desc">Bunlar renk haritası örnekleme aralıklarıdır; yazıcı nozzle ayarı 0,4 mm olarak kalır.</p></div><div class="section"><h3>3MF dışa aktar</h3><input class="name" type="text" id="name" value="Yeni Kartlik" maxlength="60" placeholder="Dosya adı"><button class="primary" id="export">↓ 3MF dosyasını oluştur</button><div class="status" id="status" aria-live="polite">Görsel yükle veya örnek tasarımı kullan.</div><div class="actions" style="margin-top:10px"><button id="savePreview">PNG ön izleme</button></div></div></aside></main>
 <script>
 const $=x=>document.getElementById(x), c=$('canvas'), ctx=c.getContext('2d',{willReadFrequently:true}), source=document.createElement('canvas'), sc=source.getContext('2d',{willReadFrequently:true});let img=null,mode='flat',rx=12,ry=-20,queued=false,drag=null;
 const defaultColors=['#ffffff','#0a0a0a','#9f4f18','#ffc784'];const fields=[['scale','Boyut',50,150,100,'%'],['x','Yatay konum',-30,30,0,' mm'],['y','Dikey konum',-45,45,0,' mm'],['angle','Döndürme',-180,180,0,'°'],['margin','Kenar boşluğu',0,12,2,' mm']];
@@ -18,7 +18,102 @@ function showPalette(){
 $('addColor').onclick=()=>{if(activeColors.length<4){activeColors.push([...defaultColors,'#ff0000','#00ff00','#0000ff'].find(x=>!activeColors.includes(x)));showPalette();schedule()}};
 showPalette();const colors=()=>activeColors.slice(), rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), hex=a=>'#'+a.map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join(''), val=id=>Number($(id).value);function status(s,type=''){$('status').textContent=s;$('status').className='status '+type;}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render()})}}
-function render(){fields.forEach(([id,,,,,u])=>$(id+'Val').textContent=val(id)+u);const w=val('quality'),h=w*1.5;c.width=source.width=w;c.height=source.height=h;let cols=colors(),p=cols.map(rgb);sc.fillStyle=cols[0];sc.fillRect(0,0,w,h);if(img){let s=w/60,m=val('margin')*s,aw=w-2*m,ah=h-2*m;let iw=img.naturalWidth,ih=img.naturalHeight,f=$('fit').value,k=f==='cover'?Math.max(aw/iw,ah/ih):Math.min(aw/iw,ah/ih);let dw=(f==='stretch'?aw:iw*k)*val('scale')/100,dh=(f==='stretch'?ah:ih*k)*val('scale')/100;sc.save();sc.beginPath();sc.roundRect(0,0,w,h,4*s);sc.clip();sc.translate(w/2+val('x')*s,h/2+val('y')*s);sc.rotate(val('angle')*Math.PI/180);if($('mirror').checked)sc.scale(-1,1);sc.imageSmoothingEnabled=false;sc.drawImage(img,-dw/2,-dh/2,dw,dh);sc.restore()};let d=sc.getImageData(0,0,w,h),a=d.data,labels=new Uint8Array(w*h);for(let i=0,j=0;i<a.length;i+=4,j++){let best=Infinity,k=0;for(let t=0;t<p.length;t++){let z=p[t],dist=(a[i]-z[0])**2+(a[i+1]-z[1])**2+(a[i+2]-z[2])**2;if(dist<best){best=dist;k=t}}labels[j]=k}if($('smooth').checked){let old=labels.slice();for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){let j=y*w+x,k=old[j];if(old[j-1]!==k&&old[j+1]!==k&&old[j-w]!==k&&old[j+w]!==k){let n=[old[j-1],old[j+1],old[j-w],old[j+w]];labels[j]=n.find(z=>n.filter(q=>q===z).length>=2)??k}}}for(let j=0;j<labels.length;j++){let i=j*4,z=p[labels[j]];a[i]=z[0];a[i+1]=z[1];a[i+2]=z[2];a[i+3]=255}ctx.putImageData(d,0,0);$('dots').innerHTML=cols.map(x=>`<span class="dot" style="background:${x}"></span>`).join('');$('stage').style.setProperty('--base',cols[0]);}
+// Resolve ambiguous edge shades using actual nearby artwork colors, not an unrelated filament.
+function quantizeLocal(a,w,h,p){
+  const n=w*h,labels=new Uint8Array(n),strong=new Uint8Array(n);
+  const dist=(i,k)=>{const z=p[k],j=i*4;return (a[j]-z[0])**2+(a[j+1]-z[1])**2+(a[j+2]-z[2])**2};
+  for(let i=0;i<n;i++){
+    let best=Infinity,k=0;
+    for(let t=0;t<p.length;t++){const d=dist(i,t);if(d<best){best=d;k=t}}
+    labels[i]=k;strong[i]=best<=36**2?1:0;
+  }
+  const out=labels.slice(),votes=new Int32Array(p.length);
+  for(let i=0;i<n;i++){
+    if(strong[i])continue;
+    const x=i%w,y=Math.floor(i/w),current=labels[i];
+    votes.fill(0);
+    // Prefer the immediate neighborhood; expand only when no reliable pixel exists.
+    for(let radius=1;radius<=2;radius++){
+      let found=false;
+      for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+        if(!dx&&!dy||Math.max(Math.abs(dx),Math.abs(dy))!==radius)continue;
+        const xx=x+dx,yy=y+dy;if(xx<0||xx>=w||yy<0||yy>=h)continue;
+        const j=yy*w+xx;if(!strong[j])continue;
+        votes[labels[j]]+=dx===0||dy===0?3:1;found=true;
+      }
+      if(found)break;
+    }
+    // An actual neighboring patch of the assigned color is evidence to keep it.
+    if(votes[current])continue;
+    let winner=current,best=0,nearest=Infinity;
+    for(let k=0;k<p.length;k++){
+      if(!votes[k])continue;const d=dist(i,k);
+      if(votes[k]>best||(votes[k]===best&&d<nearest)){winner=k;best=votes[k];nearest=d}
+    }
+    out[i]=winner;
+  }
+  return out;
+}
+// Remove small connected color islands into the dominant touching stable region.
+// Read the original map throughout: no scan-order dependence, holes or invented colors.
+function cleanupSmallIslands(labels,w,h,maxSize){
+  const n=labels.length,out=labels.slice(),ids=new Int32Array(n),queue=new Int32Array(n);
+  ids.fill(-1);const sizes=[];
+  for(let start=0;start<n;start++){
+    if(ids[start]>=0)continue;
+    const id=sizes.length,k=labels[start];let head=0,tail=1;
+    queue[0]=start;ids[start]=id;
+    while(head<tail){
+      const i=queue[head++],x=i%w,y=Math.floor(i/w);
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+        if(!dx&&!dy)continue;
+        const xx=x+dx,yy=y+dy;if(xx<0||xx>=w||yy<0||yy>=h)continue;
+        const j=yy*w+xx;
+        if(ids[j]<0&&labels[j]===k){ids[j]=id;queue[tail++]=j}
+      }
+    }
+    sizes.push(tail);
+  }
+  const counts=new Map();
+  for(let i=0;i<n;i++){
+    const id=ids[i];if(sizes[id]>maxSize)continue;
+    const x=i%w,y=Math.floor(i/w);
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      if(!dx&&!dy)continue;
+      const xx=x+dx,yy=y+dy;if(xx<0||xx>=w||yy<0||yy>=h)continue;
+      const j=yy*w+xx,other=ids[j];
+      if(labels[j]===labels[i]||sizes[other]<=maxSize)continue;
+      let v=counts.get(id);if(!v){v=new Int32Array(4);counts.set(id,v)}
+      v[labels[j]]+=dx===0||dy===0?3:1;
+    }
+  }
+  const targets=new Map();
+  for(const [id,v] of counts){
+    let best=0,k=-1,tie=false;
+    for(let c=0;c<v.length;c++){
+      if(v[c]>best){best=v[c];k=c;tie=false}
+      else if(v[c]===best&&best>0)tie=true;
+    }
+    // Resolve equal contact by preferring the larger immediately touching region.
+    targets.set(id,{k,tie,v,best});
+  }
+  const tieSizes=new Map();
+  for(let i=0;i<n;i++){
+    const id=ids[i],target=targets.get(id);if(!target?.tie)continue;
+    const x=i%w,y=Math.floor(i/w);let t=tieSizes.get(id);
+    if(!t){t=new Int32Array(4);tieSizes.set(id,t)}
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;
+      if(xx<0||xx>=w||yy<0||yy>=h)continue;
+      const j=yy*w+xx,k=labels[j];
+      if(target.v[k]===target.best&&sizes[ids[j]]>maxSize)t[k]=Math.max(t[k],sizes[ids[j]]);
+    }
+  }
+  for(const [id,t] of tieSizes){const target=targets.get(id);for(let k=0;k<4;k++)if(target.v[k]===target.best&&t[k]>t[target.k])target.k=k}
+  for(let i=0;i<n;i++){const target=targets.get(ids[i]);if(target)out[i]=target.k}
+  return out;
+}
+function render(){fields.forEach(([id,,,,,u])=>$(id+'Val').textContent=val(id)+u);const w=val('quality'),h=w*1.5;c.width=source.width=w;c.height=source.height=h;let cols=colors(),p=cols.map(rgb);sc.fillStyle=cols[0];sc.fillRect(0,0,w,h);if(img){let s=w/60,m=val('margin')*s,aw=w-2*m,ah=h-2*m;let iw=img.naturalWidth,ih=img.naturalHeight,f=$('fit').value,k=f==='cover'?Math.max(aw/iw,ah/ih):Math.min(aw/iw,ah/ih);let dw=(f==='stretch'?aw:iw*k)*val('scale')/100,dh=(f==='stretch'?ah:ih*k)*val('scale')/100;sc.save();sc.beginPath();sc.roundRect(0,0,w,h,4*s);sc.clip();sc.translate(w/2+val('x')*s,h/2+val('y')*s);sc.rotate(val('angle')*Math.PI/180);if($('mirror').checked)sc.scale(-1,1);sc.imageSmoothingEnabled=false;sc.drawImage(img,-dw/2,-dh/2,dw,dh);sc.restore()};let d=sc.getImageData(0,0,w,h),a=d.data,labels=quantizeLocal(a,w,h,p);if($('smooth').checked){labels=cleanupSmallIslands(labels,w,h,Math.max(6,Math.round(.33*(w/60)**2)))} for(let j=0;j<labels.length;j++){let i=j*4,z=p[labels[j]];a[i]=z[0];a[i+1]=z[1];a[i+2]=z[2];a[i+3]=255}ctx.putImageData(d,0,0);$('dots').innerHTML=cols.map(x=>`<span class="dot" style="background:${x}"></span>`).join('');$('stage').style.setProperty('--base',cols[0]);}
 // Find actual flat colors, not interpolated edge shades. Pure function for tests.
 function detectPalette(a,w,h){
   const dist=(x,y)=>(x[0]-y[0])**2+(x[1]-y[1])**2+(x[2]-y[2])**2;
